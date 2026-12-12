@@ -1,6 +1,4 @@
-+-----------------------------------------------+
-|some links i use for my studies and development|
-+-----------------------------------------------+
+---|some links i use for my studies and development|---
 
 calculus - I
 https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/
