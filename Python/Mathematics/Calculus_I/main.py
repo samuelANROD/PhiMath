@@ -12,6 +12,8 @@ from functions.trigonometric.cotangent import CotangentFunction
 from vizualization.plost import plot_linear_intercepts
 #matplotlib quadratic
 from vizualization.plost import plot_quadratic
+#matplotlib exponential
+from vizualization.plost import plot_exponential
 
 def main():
     print("========== FUNCTIONS ==========")
@@ -189,6 +191,11 @@ def main():
                         print("Please enter a valid number.")
             # Generating points
             x, y = function_03.generate_points(x_values)
+
+            y_intercept = function_03.y_intercept()
+            asymptote = function_03.horizontal_asymptote()
+
+            plot_exponential(x, y, y_intercept, asymptote)
 
             print("\n--- Exponential Function Results ---")
             print("X values:", x)
