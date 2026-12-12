@@ -1,6 +1,6 @@
 # PhiMath
 
-<img align="right" src="assets/fibonacci.jpg" width="260">
+<img align="right" src="assets/phi.jpg" width="260">
 
 **An open-source project dedicated to Mathematics and Computational Mathematics.**
 
