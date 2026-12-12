@@ -1,40 +1,40 @@
-# Hypatia
+# PhiMath
 
-<img align="right" src="assets/hypatia.jpg" width="260">
+<img align="right" src="assets/fibonacci.jpg" width="260">
 
-**An open-source scientific computing project focused on Mathematics, Physics, and Astrophysics.**
+**An open-source project dedicated to Mathematics and Computational Mathematics.**
 
-Hypatia is a personal project dedicated to exploring scientific computing through programming, mathematical implementations, numerical methods, and simulations.
+PhiMath is a personal project focused on exploring mathematics through programming. Its purpose is to implement mathematical concepts, develop computational tools, solve mathematical problems, and visualize mathematical behavior.
 
-The project aims to develop practical tools and computational solutions while deepening the understanding of the scientific concepts behind them.
+The project serves both as a practical collection of mathematical implementations and as a continuous learning environment, connecting theoretical knowledge with computational applications.
 
 ## Areas of Development
 
-- **Mathematics:** Mathematical functions, Calculus, limits, derivatives, integrals and Scientific visualization.
-- **Physics:** Mathematical models, numerical methods, and physical simulations.
-- **Astronomy:** Orbital mechanics and astronomical calculations.
-- **Astrophysics:** Stellar physics, black holes, and cosmology.
+- **Mathematical Foundations:** Algebra, equations, functions, sequences, and mathematical operations.
+- **Calculus:** Limits, derivatives, integrals, and differential equations.
+- **Numerical Methods:** Numerical solutions, approximations, and computational algorithms.
+- **Mathematical Visualization:** Graphs, geometric representations, and visual exploration of mathematical concepts.
+- **Problem Solving:** Computational approaches to mathematical problems and practical applications.
 
-## Languages
+## Programming Languages
 
-- **Python:** Scientific calculations, mathematical tools, data analysis, and simulations.
-- **C++:** Numerical modeling, computational physics, and more demanding simulations.
-- **Julia**: In the future, I intend to incorporate Julia programming for tasks such as performing mathematical calculations.
+- **Python:** Primary language for mathematical implementations, numerical computation, and visualization.
+- **C++:** Computational algorithms, numerical methods, and performance-oriented implementations.
+- **Julia:** Planned for future mathematical and numerical computing applications.
 
 ## Project Structure
 
 ```text
-Hypatia/
+PhiMath/
 ├── assets/
-│   └── hypatia.jpeg
+│   └── phimath.jpg
 │
 ├── Python/
 │   └── Mathematics/
-│       └── Calculus_I/
 │
 ├── Cpp/
 │
-│── Julia/
+├── Julia/
 │
 ├── docs/
 ├── README.md
@@ -42,21 +42,23 @@ Hypatia/
 └── .gitignore
 ```
 
-The structure will evolve as new areas and projects are developed.
+The project structure will evolve as new mathematical topics, implementations, and computational approaches are introduced.
 
 ## Philosophy
 
-Hypatia prioritizes understanding over abstraction.
+PhiMath prioritizes understanding, clarity, and mathematical reasoning over unnecessary abstraction.
 
-The goal is not to build an enormous mathematical library, but to develop useful implementations, understand the underlying mathematics, and apply programming to scientific problems.
+The goal is not to create an enormous mathematical library, but to build a collection of meaningful implementations that demonstrate how programming can be used to explore mathematics and solve problems.
 
-External libraries will be used when appropriate, especially for numerical computation, scientific data, and visualization.
+Each implementation should have a clear purpose, be grounded in the mathematical concepts behind it, and favor simplicity, readability, and practical understanding.
+
+External libraries will be used when appropriate, particularly for numerical computation and scientific visualization. However, understanding the underlying algorithms and mathematics remains a central part of the project.
 
 ## Status
 
 **Currently in development.**
 
-The initial focus is Mathematics and Calculus I using Python, followed by Physics projects developed alongside the mathematical studies.
+The initial focus is on mathematical foundations and Calculus I using Python. C++ development will follow alongside the project, with Julia planned for future exploration.
 
 ## License
 
