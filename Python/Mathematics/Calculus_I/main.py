@@ -1,3 +1,4 @@
+#importing mathematical logic:
 from functions.linear import LinearFunction
 from functions.quadratic import QuadraticFunction
 from functions.exponential import ExponentialFunction
@@ -8,6 +9,8 @@ from functions.trigonometric.tangent import TangentFunction
 from functions.trigonometric.cosecant import CosecantFunction
 from functions.trigonometric.secant import SecantFunction
 from functions.trigonometric.cotangent import CotangentFunction
+
+#graphs 
 #matplotlib linear
 from vizualization.plost import plot_linear_intercepts
 #matplotlib quadratic
@@ -17,6 +20,8 @@ from vizualization.plost import plot_exponential
 #matplotlib log
 from vizualization.plost import plot_logarithmic
 
+#============================================================================
+#choose a case for each function (excluding trigonometric functions)
 def main():
     print("========== FUNCTIONS ==========")
     print("1 - Linear Function")
@@ -29,6 +34,7 @@ def main():
     option = int(input("\nChoose an option: "))
 
     match option:
+        #CASE LINEAR
         case 1:
             while True:
                 try:
@@ -72,6 +78,8 @@ def main():
                         print("Please enter a valid number.")
 
             x, y = function.generate_points(x_values)
+
+            #GRAPHS
 
             x_intercept = function.x_intercept()
             y_intercept = function.y_intercept()
@@ -207,6 +215,7 @@ def main():
             print("Horizontal asymptote:", function_03.horizontal_asymptote())
 
         case 4:
+            #CASE LOG
             while True:
                 try:
                     base = float(input("Enter coefficient: "))
@@ -252,6 +261,8 @@ def main():
             print("X intercept:", function_04.x_intercept())
             print("Vertical asymptote:", function_04.vertical_asymptote())
 
+            #GRAPHS
+
             plot_logarithmic(
                 x,
                 y,
@@ -259,6 +270,9 @@ def main():
                 base,
                 function_04.vertical_asymptote()
             )
+
+        #this is only for trigonometric functions
+
         case 5:
             print("\n=== TRIGONOMETRIC FUNCTIONS ===")
             print("1 - Sine")
@@ -273,6 +287,7 @@ def main():
 
             match trig_option:
                 case 1:
+                    #SIN
                     while True:
                         try:
                             A = float(input("Enter A: "))
@@ -335,6 +350,7 @@ def main():
                     print("Zeros:", function_01.zeros())
 
                 case 2:
+                    #COS
                     while True:
                         try:
                             A = float(input("Enter A: "))
@@ -397,6 +413,7 @@ def main():
                     print("Zeros:", function_02.zeros())
 
                 case 3:
+                    #TANGENT
                     while True:
                         try:
                             A = float(input("Enter A: "))
@@ -457,6 +474,7 @@ def main():
                     print("Vertical asymptote:", function_03.vertical_asymptote())
 
                 case 4:
+                    #COSECANT
                     while True:
                         try:
                             A = float(input("Enter A: "))
@@ -516,6 +534,7 @@ def main():
                     print("Zeros:", function_04.zeros())
                     print("Vertical asymptote:", function_04.vertical_asymptote())
                 case 5:
+                    #SECANT
                     while True:
                         try:
                             A = float(input("Enter A: "))
@@ -576,6 +595,7 @@ def main():
                     print("Vertical asymptote:", function_05.vertical_asymptote())
 
                 case 6:
+                    #COTANGENT
                     while True:
                         try:
                             A = float(input("Enter A: "))
