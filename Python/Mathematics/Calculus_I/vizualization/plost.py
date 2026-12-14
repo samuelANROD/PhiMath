@@ -78,3 +78,44 @@ def plot_exponential(x, y, y_intercept, asymptote):
 
     plt.tight_layout()
     plt.show()
+
+def plot_logarithmic(x, y, x_intercept, base, asymptote):
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+
+    # Graph 1 
+    ax1.plot(x, y, label=f"log base {base}")
+    ax1.axvline(x=asymptote, color="red", linestyle="--",
+                label="Vertical asymptote")
+
+    ax1.scatter(x_intercept[0], x_intercept[1],
+                color="green", label="X-intercept")
+
+    ax1.set_title("Logarithmic Function")
+    ax1.set_xlabel("x")
+    ax1.set_ylabel("f(x)")
+    ax1.grid(True)
+    ax1.legend()
+
+    # Graph 2 
+    ax2.axis("off")
+    ax2.set_title("Function Properties")
+
+    properties = (
+        f"Base: {base}\n\n"
+        f"X-intercept: {x_intercept}\n\n"
+        f"Vertical asymptote: x = {asymptote}\n\n"
+        f"Domain: x > 0\n\n"
+        f"Range: (-∞, +∞)\n\n"
+        f"Behavior: {'Increasing' if base > 1 else 'Decreasing'}"
+    )
+
+    ax2.text(
+        0.1, 0.85, properties,
+        fontsize=12,
+        verticalalignment="top",
+        transform=ax2.transAxes
+    )
+
+    plt.tight_layout()
+    plt.show()
+
