@@ -1,8 +1,13 @@
+#here I am importing libraries
 import matplotlib
 matplotlib.use("QtAgg")
 
 import matplotlib.pyplot as plt
 import numpy as np
+
+#=========================================================
+#linear and quadratic
+#quadratic have curve 
 
 def plot_linear_intercepts(x, y, x_intercept, y_intercept):
     fig, (ax1, ax2) = plt.subplots(1, 2)
@@ -55,6 +60,11 @@ def plot_quadratic(a, b, c, x, y, roots, y_intercept, vertex):
 
     plt.tight_layout()
     plt.show()
+
+
+#=========================================================
+#Here is the Matplotlib configuration for exponential and logarithmic plots.
+#The graphs don't have any curvature yet.
 
 def plot_exponential(x, y, y_intercept, asymptote):
     fig, (ax1, ax2) = plt.subplots(1, 2)
@@ -119,3 +129,5 @@ def plot_logarithmic(x, y, x_intercept, base, asymptote):
     plt.tight_layout()
     plt.show()
 
+#=========================================================
+#The Matplotlib plots for trigonometry will go here.
