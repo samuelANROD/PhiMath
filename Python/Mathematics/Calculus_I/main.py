@@ -14,6 +14,8 @@ from vizualization.plost import plot_linear_intercepts
 from vizualization.plost import plot_quadratic
 #matplotlib exponential
 from vizualization.plost import plot_exponential
+#matplotlib log
+from vizualization.plost import plot_logarithmic
 
 def main():
     print("========== FUNCTIONS ==========")
@@ -250,6 +252,13 @@ def main():
             print("X intercept:", function_04.x_intercept())
             print("Vertical asymptote:", function_04.vertical_asymptote())
 
+            plot_logarithmic(
+                x,
+                y,
+                function_04.x_intercept(),
+                base,
+                function_04.vertical_asymptote()
+            )
         case 5:
             print("\n=== TRIGONOMETRIC FUNCTIONS ===")
             print("1 - Sine")
