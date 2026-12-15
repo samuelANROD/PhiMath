@@ -173,7 +173,7 @@ def plot_cos(x, y, A, B, C, D):
     x_curve = np.linspace(min(x), max(x), 500)
     y_curve = A * np.cos(B * x_curve + C) + D
 
-    # Graph 1 - Sine Function
+    # Graph 1 - cosine Function
     ax1.plot(x_curve, y_curve, color="blue", label="Cosine Function")
 
     ax1.axhline(D, color="gray", linestyle="--", label="Midline")
@@ -187,7 +187,7 @@ def plot_cos(x, y, A, B, C, D):
     ax1.legend()
 
     # Graph 2 - Important Points
-    ax2.plot(x_curve, y_curve, color="blue", alpha=0.5, label="Sine Curve")
+    ax2.plot(x_curve, y_curve, color="blue", alpha=0.5, label="Cosine Curve")
 
     ax2.scatter(x, y, color="red", zorder=3, label="User Points")
 
