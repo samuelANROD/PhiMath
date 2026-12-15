@@ -19,6 +19,8 @@ from vizualization.plost import plot_quadratic
 from vizualization.plost import plot_exponential
 #matplotlib log
 from vizualization.plost import plot_logarithmic
+#matplotlib sin
+from vizualization.plost import plot_sine
 
 #============================================================================
 #choose a case for each function (excluding trigonometric functions)
@@ -349,7 +351,8 @@ def main():
                     print("Minimum:", function_01.minimum())
                     print("Zeros:", function_01.zeros())
 
-                    
+                    plot_sine(x, y, A, B, C, D)
+
                 case 2:
                     #COS
                     while True:
