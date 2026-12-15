@@ -349,6 +349,7 @@ def main():
                     print("Minimum:", function_01.minimum())
                     print("Zeros:", function_01.zeros())
 
+                    
                 case 2:
                     #COS
                     while True:
