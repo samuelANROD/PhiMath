@@ -165,3 +165,37 @@ def plot_sine(x, y, A, B, C, D):
 
     plt.tight_layout()
     plt.show()
+
+def plot_cos(x, y, A, B, C, D):
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
+
+    # Generating a smooth curve
+    x_curve = np.linspace(min(x), max(x), 500)
+    y_curve = A * np.cos(B * x_curve + C) + D
+
+    # Graph 1 - Sine Function
+    ax1.plot(x_curve, y_curve, color="blue", label="Cosine Function")
+
+    ax1.axhline(D, color="gray", linestyle="--", label="Midline")
+    ax1.axhline(D + abs(A), color="red", linestyle=":", label="Maximum")
+    ax1.axhline(D - abs(A), color="green", linestyle=":", label="Minimum")
+
+    ax1.set_title("Cos Function")
+    ax1.set_xlabel("x")
+    ax1.set_ylabel("f(x)")
+    ax1.grid(True)
+    ax1.legend()
+
+    # Graph 2 - Important Points
+    ax2.plot(x_curve, y_curve, color="blue", alpha=0.5, label="Sine Curve")
+
+    ax2.scatter(x, y, color="red", zorder=3, label="User Points")
+
+    ax2.set_title("Important Points")
+    ax2.set_xlabel("x")
+    ax2.set_ylabel("f(x)")
+    ax2.grid(True)
+    ax2.legend()
+
+    plt.tight_layout()
+    plt.show()
