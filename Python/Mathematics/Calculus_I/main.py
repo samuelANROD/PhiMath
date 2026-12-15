@@ -21,6 +21,8 @@ from vizualization.plost import plot_exponential
 from vizualization.plost import plot_logarithmic
 #matplotlib sin
 from vizualization.plost import plot_sine
+#matplotlib cosine
+from vizualization.plost import plot_cos
 
 #============================================================================
 #choose a case for each function (excluding trigonometric functions)
@@ -415,6 +417,8 @@ def main():
                     print("Maximum:", function_02.maximum())
                     print("Minimum:", function_02.minimum())
                     print("Zeros:", function_02.zeros())
+
+                    plot_cos(x, y, A, B, C, D)
 
                 case 3:
                     #TANGENT
