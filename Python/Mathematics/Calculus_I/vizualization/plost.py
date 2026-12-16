@@ -305,7 +305,8 @@ def plot_tangent(x, y, A, B, C, D):
  #=======================================================
  #inverse trigonometric functions
 
-def plot_cotangent(x, y, A, B, C, D):
+
+def plot_cosecant(x, y, A, B, C, D):
     # Creating two graphs side by side
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
 
@@ -315,10 +316,11 @@ def plot_cotangent(x, y, A, B, C, D):
     # Calculating the angle for each X value
     angle_curve = B * x_curve + C
 
-    # Calculating the cotangent curve
-    y_curve = A * (np.cos(angle_curve) / np.sin(angle_curve)) + D
+    # Calculating the cosecant curve
+    y_curve = A * (1 / np.sin(angle_curve)) + D
 
     # Avoiding incorrect connections near vertical asymptotes
+    # When sine approaches zero, cosecant becomes undefined
     y_curve[np.abs(np.sin(angle_curve)) < 0.05] = np.nan
 
     # Calculating the angle interval
@@ -326,7 +328,7 @@ def plot_cotangent(x, y, A, B, C, D):
     angle_max = max(B * min(x) + C, B * max(x) + C)
 
     # Finding the asymptotes inside the X interval
-    # Cotangent asymptotes occur when sin(angle) = 0
+    # Cosecant asymptotes occur when sin(angle) = 0
     # Therefore, angle = k * pi
     k_min = int(np.ceil(angle_min / np.pi))
     k_max = int(np.floor(angle_max / np.pi))
@@ -339,29 +341,44 @@ def plot_cotangent(x, y, A, B, C, D):
         asymptote = (k * np.pi - C) / B
         asymptotes.append(asymptote)
 
-    # Graph 1 - Cotangent Function
-    ax1.plot(x_curve, y_curve, color="blue", label="Cotangent Function")
+    # Graph 1 - Cosecant Function
+    ax1.plot(x_curve, y_curve, color="blue", label="Cosecant Function")
 
     # Drawing the vertical asymptotes
     for asymptote in asymptotes:
-        ax1.axvline(asymptote, color="red", linestyle="--",
-                    label="Vertical Asymptote" if asymptote == asymptotes[0] else None)
+        ax1.axvline(
+            asymptote,
+            color="red",
+            linestyle="--",
+            label="Vertical Asymptote" if asymptote == asymptotes[0] else None
+        )
 
-    ax1.set_title("Cotangent Function")
+    ax1.set_title("Cosecant Function")
     ax1.set_xlabel("x")
     ax1.set_ylabel("f(x)")
     ax1.grid(True)
     ax1.legend()
 
     # Graph 2 - Important Points
-    ax2.plot(x_curve, y_curve, color="blue", alpha=0.5,
-             label="Cotangent Curve")
+    ax2.plot(
+        x_curve,
+        y_curve,
+        color="blue",
+        alpha=0.5,
+        label="Cosecant Curve"
+    )
 
+    # Highlighting the points entered by the user
     ax2.scatter(x, y, color="red", zorder=3, label="User Points")
 
     # Drawing the vertical asymptotes
     for asymptote in asymptotes:
-        ax2.axvline(asymptote, color="red", linestyle="--", alpha=0.6)
+        ax2.axvline(
+            asymptote,
+            color="red",
+            linestyle="--",
+            alpha=0.6
+        )
 
     ax2.set_title("Important Points")
     ax2.set_xlabel("x")
@@ -369,5 +386,8 @@ def plot_cotangent(x, y, A, B, C, D):
     ax2.grid(True)
     ax2.legend()
 
+    # Adjusting the spacing between the graphs
     plt.tight_layout()
+
+    # Displaying the final figure
     plt.show()
