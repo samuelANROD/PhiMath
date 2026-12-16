@@ -392,7 +392,91 @@ def plot_cosecant(x, y, A, B, C, D):
     # Displaying the final figure
     plt.show()
 
+def plot_secant(x, y, A, B, C, D):
+    # Creating two graphs side by side
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
 
+    # Generating a smooth curve
+    x_curve = np.linspace(min(x), max(x), 2000)
+
+    # Calculating the angle for each X value
+    angle_curve = B * x_curve + C
+
+    # Calculating the secant curve
+    y_curve = A * (1 / np.cos(angle_curve)) + D
+
+    # Avoiding incorrect connections near vertical asymptotes
+    # When cosine approaches zero, secant becomes undefined
+    y_curve[np.abs(np.cos(angle_curve)) < 0.05] = np.nan
+
+    # Calculating the angle interval
+    angle_min = min(B * min(x) + C, B * max(x) + C)
+    angle_max = max(B * min(x) + C, B * max(x) + C)
+
+    # Finding the asymptotes inside the X interval
+    # Secant asymptotes occur when cos(angle) = 0
+    # Therefore, angle = pi/2 + k*pi
+    k_min = int(np.ceil((angle_min - np.pi / 2) / np.pi))
+    k_max = int(np.floor((angle_max - np.pi / 2) / np.pi))
+
+    # Creating a list to store the asymptotes
+    asymptotes = []
+
+    # Calculating each vertical asymptote
+    for k in range(k_min, k_max + 1):
+        asymptote = (np.pi / 2 + k * np.pi - C) / B
+        asymptotes.append(asymptote)
+
+    # Graph 1 - Secant Function
+    ax1.plot(x_curve, y_curve, color="blue", label="Secant Function")
+
+    # Drawing the vertical asymptotes
+    for asymptote in asymptotes:
+        ax1.axvline(
+            asymptote,
+            color="red",
+            linestyle="--",
+            label="Vertical Asymptote" if asymptote == asymptotes[0] else None
+        )
+
+    ax1.set_title("Secant Function")
+    ax1.set_xlabel("x")
+    ax1.set_ylabel("f(x)")
+    ax1.grid(True)
+    ax1.legend()
+
+    # Graph 2 - Important Points
+    ax2.plot(
+        x_curve,
+        y_curve,
+        color="blue",
+        alpha=0.5,
+        label="Secant Curve"
+    )
+
+    # Highlighting the points entered by the user
+    ax2.scatter(x, y, color="red", zorder=3, label="User Points")
+
+    # Drawing the vertical asymptotes
+    for asymptote in asymptotes:
+        ax2.axvline(
+            asymptote,
+            color="red",
+            linestyle="--",
+            alpha=0.6
+        )
+
+    ax2.set_title("Important Points")
+    ax2.set_xlabel("x")
+    ax2.set_ylabel("f(x)")
+    ax2.grid(True)
+    ax2.legend()
+
+    # Adjusting the spacing between the graphs
+    plt.tight_layout()
+
+    # Displaying the final figure
+    plt.show()
 
 def plot_cotangent(x, y, A, B, C, D):
     # Creating two graphs side by side

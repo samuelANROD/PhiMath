@@ -27,8 +27,8 @@ from vizualization.plost import plot_cos
 from vizualization.plost import plot_tangent
 #matplotlib cosecant 
 from vizualization.plost import plot_cosecant
-
-
+#matplotlib secant
+from vizualization.plost import plot_secant
 #matplolib cotangent
 from vizualization.plost import plot_cotangent
 
@@ -614,6 +614,8 @@ def main():
                     print("Period:", function_05.period())
                     print("Zeros:", function_05.zeros())
                     print("Vertical asymptote:", function_05.vertical_asymptote())
+
+                    plot_secant(x, y, A, B, C, D)
 
                 case 6:
                     #COTANGENT
