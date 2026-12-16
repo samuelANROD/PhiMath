@@ -199,3 +199,106 @@ def plot_cos(x, y, A, B, C, D):
 
     plt.tight_layout()
     plt.show()
+
+#=======================================================
+# tangent matplotlib is litlle different
+
+def plot_tangent(x, y, A, B, C, D):
+    # Creating two graphs side by side
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
+
+    # Generating 2000 equally spaced X valuess
+    # A larger number of points helps create a smoother curve
+    x_curve = np.linspace(min(x), max(x), 2000)
+
+    # Calculating the angle for each X value
+    # The tangent function is defined as A * tan(Bx + C) + D
+    angle_curve = B * x_curve + C
+
+    # Calculating the corresponding Y values
+    y_curve = A * np.tan(angle_curve) + D
+
+    # Avoiding incorrect connections near vertical asymptotes
+    # When cosine approaches zero, tangent grows significantly
+    # Replacing these values with NaN creates gaps in the plotted curve
+    y_curve[np.abs(np.cos(angle_curve)) < 0.05] = np.nan
+
+    # Calculating the minimum and maximum angles
+    # This allows us to identify all asymptotes inside the X interval
+    angle_min = min(B * min(x) + C, B * max(x) + C)
+    angle_max = max(B * min(x) + C, B * max(x) + C)
+
+    # Finding the integer values of k that produce asymptotes
+    # The tangent function has asymptotes at pi/2 + k*pi
+    k_min = int(np.ceil((angle_min - np.pi / 2) / np.pi))
+    k_max = int(np.floor((angle_max - np.pi / 2) / np.pi))
+
+    # Creating a list to store the calculated asymptotes
+    asymptotes = []
+
+    # Calculating each vertical asymptote inside the interval
+    for k in range(k_min, k_max + 1):
+        asymptote = (np.pi / 2 - C + k * np.pi) / B
+        asymptotes.append(asymptote)
+
+    # Graph 1 - Tangent Function
+    # Plotting the smooth tangent curve
+    ax1.plot(x_curve, y_curve, color="blue", label="Tangent Function")
+
+    # Drawing the vertical asymptotes
+    for asymptote in asymptotes:
+        ax1.axvline(
+            asymptote,
+            color="red",
+            linestyle="--",
+            label="Vertical Asymptote" if asymptote == asymptotes[0] else None
+        )
+
+    # Configuring the first graph
+    ax1.set_title("Tangent Function")
+    ax1.set_xlabel("x")
+    ax1.set_ylabel("f(x)")
+    ax1.grid(True)
+    ax1.legend()
+
+    # Graph 2 - Important Points
+    # Displaying the same curve with lower opacity
+    ax2.plot(
+        x_curve,
+        y_curve,
+        color="blue",
+        alpha=0.5,
+        label="Tangent Curve"
+    )
+
+    # Highlighting the points entered by the user
+    ax2.scatter(
+        x,
+        y,
+        color="red",
+        zorder=3,
+        label="User Points"
+    )
+
+    # Displaying the vertical asymptotes in the second graph
+    for asymptote in asymptotes:
+        ax2.axvline(
+            asymptote,
+            color="red",
+            linestyle="--",
+            alpha=0.6
+        )
+
+    # Configuring the second graph
+    ax2.set_title("Important Points")
+    ax2.set_xlabel("x")
+    ax2.set_ylabel("f(x)")
+    ax2.grid(True)
+    ax2.legend()
+
+    # Adjusting the spacing between the graphs
+    plt.tight_layout()
+
+    # Displaying the final figure
+    plt.show()
+ 
