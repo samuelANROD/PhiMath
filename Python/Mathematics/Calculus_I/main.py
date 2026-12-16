@@ -23,6 +23,8 @@ from vizualization.plost import plot_logarithmic
 from vizualization.plost import plot_sine
 #matplotlib cosine
 from vizualization.plost import plot_cos
+#matplotlib tangent
+from vizualization.plost import plot_tangent
 
 #============================================================================
 #choose a case for each function (excluding trigonometric functions)
@@ -480,6 +482,8 @@ def main():
                     print("Period:", function_03.period())
                     print("Zeros:", function_03.zeros())
                     print("Vertical asymptote:", function_03.vertical_asymptote())
+
+                    plot_tangent(x, y, A, B, C, D)
 
                 case 4:
                     #COSECANT
