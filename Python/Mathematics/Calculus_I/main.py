@@ -25,6 +25,8 @@ from vizualization.plost import plot_sine
 from vizualization.plost import plot_cos
 #matplotlib tangent
 from vizualization.plost import plot_tangent
+#matplotlib cosecant 
+from vizualization.plost import plot_cosecant
 
 #============================================================================
 #choose a case for each function (excluding trigonometric functions)
@@ -545,6 +547,9 @@ def main():
                     print("Period:", function_04.period())
                     print("Zeros:", function_04.zeros())
                     print("Vertical asymptote:", function_04.vertical_asymptote())
+                
+                    plot_cosecant(x, y, A, B, C, D)                
+                
                 case 5:
                     #SECANT
                     while True:
