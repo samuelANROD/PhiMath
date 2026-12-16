@@ -28,6 +28,10 @@ from vizualization.plost import plot_tangent
 #matplotlib cosecant 
 from vizualization.plost import plot_cosecant
 
+
+#matplolib cotangent
+from vizualization.plost import plot_cotangent
+
 #============================================================================
 #choose a case for each function (excluding trigonometric functions)
 def main():
@@ -676,6 +680,8 @@ def main():
                     print("Period:", function_06.period())
                     print("Zeros:", function_06.zeros())
                     print("Vertical asymptote:", function_06.vertical_asymptote())
+
+                    plot_cotangent(x, y, A, B, C, D)
 
                 case 0:
                     pass
